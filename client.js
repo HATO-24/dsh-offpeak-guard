@@ -294,10 +294,10 @@ window.__ModuleLoader__.load({
             backgroundColor: phase === 'peak' ? 'var(--opg-peak-dot, #e0a33e)' : 'var(--opg-valley-dot, #3f9d7a)',
           },
         }),
-        h('span', { key: 'phase', style: { fontWeight: 600 } }, t(phase)),
-        h('span', { key: 'next' }, `${nextLabel} ${fmtDuration(remaining)}`),
+        h('span', { key: 'phase', className: 'opg-strip-phase', style: { fontWeight: 600 } }, t(phase)),
+        h('span', { key: 'next', className: 'opg-strip-next' }, `${nextLabel} ${fmtDuration(remaining)}`),
       ];
-      if (modelId !== '') children.push(h('span', { key: 'model', style: { opacity: 0.75 } }, `· ${modelId}`));
+      if (modelId !== '') children.push(h('span', { key: 'model', className: 'opg-strip-model', style: { opacity: 0.75 } }, `· ${modelId}`));
       if (paused > 0) children.push(h('span', { key: 'paused', style: { color: 'var(--opg-peak-text, #e0a33e)' } }, `· ${t('paused')} ${paused}`));
       if (held > 0) children.push(h('span', { key: 'held', style: { color: 'var(--opg-held-text, #b26a00)' } }, `· 挂起 ${held}`));
       if (plans > 0) children.push(h('span', { key: 'plans' }, `· ${t('plans')} ${plans}`));
@@ -465,6 +465,7 @@ window.__ModuleLoader__.load({
       const bar = h(
         'div',
         {
+          className: 'opg-strip',
           title: tip,
           style: {
             display: 'flex',
@@ -620,6 +621,16 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
 .opg-held-actions button:disabled{opacity:.4;cursor:default;}
 .opg-held-text{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.2em;overflow:hidden;}
 .opg-held-edit{width:100%;box-sizing:border-box;margin-top:5px;padding:5px 7px;border:1px solid var(--dsw-alias-border-l1,#dde0e6);border-radius:6px;background:transparent;color:inherit;font:inherit;resize:vertical;min-height:48px;}
+@media (max-width: 640px){
+.opg-strip{flex-wrap:wrap!important;justify-content:flex-start!important;gap:2px 8px!important;width:100%!important;box-sizing:border-box!important;padding:2px 8px 4px!important;font-size:11px!important;line-height:1.5!important;}
+.opg-strip>span{white-space:nowrap;}
+.opg-strip-model{display:none!important;}
+.opg-strip-phase,.opg-strip-next{flex:none;}
+.opg-exempt{margin-left:0!important;font-size:10px!important;padding:1px 6px!important;white-space:nowrap;}
+.opg-held-queue{width:calc(100% - 8px)!important;margin:0 4px 6px!important;}
+.opg-held-head{flex-wrap:wrap!important;row-gap:2px;}
+.opg-held-edit{font-size:11px!important;}
+}
 ` + acidSkinStyle;
 
     function ClockIcon() {

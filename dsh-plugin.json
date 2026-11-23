@@ -1,0 +1,22 @@
+{
+  "$schema": "urn:dsh-plugin:0.15",
+  "manifestVersion": "0.15",
+  "id": "dsh.offpeak-guard",
+  "name": "dsh-offpeak-guard",
+  "version": "0.6.1",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "requires": {
+    "contracts": []
+  },
+  "permissions": [],
+  "contributes": {
+    "commands": []
+  },
+  "subscriptions": [],
+  "license": "MIT"
+}

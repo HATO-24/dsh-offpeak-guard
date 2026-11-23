@@ -21,6 +21,7 @@ Schedule work around **DeepSeek peak/off-peak pricing** inside DeepSeek Harness:
   - the `offpeak_plan` tool queues "run this at noon" work for the next off-peak window.
 - **UI**: a status strip under the composer (state, countdown, model, paused/held/planned counts), plus a compact clock at the sidebar foot (always visible in the default theme; with the industrial acid skin it appears with that skin's MORE drawer) that blinks before the next switch — red/green in the default theme and the skin palette when the skin is active. Sidebar rows, strip, settings panel, and clock share one status snapshot, so a change in any of them updates the rest. Click the clock to open settings. Hover a session row in the left sidebar for a shield button to exempt/un-exempt it; exempt rows keep a shield marker, and the composer strip has an **Exempt this session** toggle.
 - **Theme support**: adapted for `dsh-industrial-acid-skin` (v2.4.x). The clock, composer strip, and settings panel follow the skin's square hard-edge layout, monospace type, and palette; nothing changes when the skin is not installed.
+- **Mobile / narrow screens**: below 640px the strip wraps and left-aligns, hides the model name, and lets the exemption button take its own line; held-message cards and the editor adapt to narrow widths.
 
 ![Status strip under the composer](docs/peak-strip.png)
 
