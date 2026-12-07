@@ -33,6 +33,52 @@ window.__ModuleLoader__.load({
       clockHint: '临近切换时闪烁：红色 = 峰价快开始，绿色 = 谷价快开始',
       clockTitle: '峰谷计时',
       nextSwitch: '下次切换',
+      held: '挂起',
+      heldTip: '峰时挂起消息: {count} — 谷价开始后自动发送',
+      heldShort: '挂起 {count}',
+      heldQueueTitle: '峰时挂起 · {count} 条 · 谷价自动发送前可修改',
+      heldTag: '排队中',
+      save: '保存',
+      cancel: '取消',
+      edit: '编辑',
+      delete: '删除',
+      heldEditPlaceholder: '谷价发送前可以修改这条消息…',
+      heldAttachmentsOnly: '（含附件）',
+      exemptThis: '豁免本会话',
+      unexemptThis: '取消豁免',
+      exemptTitle: '让本会话豁免峰谷守卫（不暂停/不恢复）',
+      unexemptTitle: '取消本会话的峰谷豁免',
+      exemptActive: '峰谷豁免中',
+      clickOpenSettings: '点击打开设置',
+      settingsTitle: '峰谷守卫设置',
+      close: '关闭',
+      holidayToday: '今天法定节假日（全天谷价）',
+      holidayNormal: '按工作日峰时',
+      peakStrategy: '峰时策略',
+      pauseNow: '立即暂停',
+      finishTurn: '完成当前轮后暂停',
+      subagentNote: '有子代理在运行时，会先放行子代理；子代理结束后再暂停父会话。',
+      holdMessagesLabel: '峰时发送的消息先挂起，谷价开始后自动发送',
+      modelsHeading: '模型管理（精确到 provider/model）',
+      catalogUnavailable: '模型目录暂不可用；仍可在配置里用 modelPattern / exemptModels 管理。',
+      sessionsHeading: '会话豁免（不参与暂停/恢复）',
+      exemptNote: '勾选豁免后，该会话已挂起的峰时消息会立即发送，不用等谷价。',
+      searchPlaceholder: '按标题或 session id 过滤…',
+      noSessions: '没有匹配的运行中根会话。',
+      holidaysHeading: '节假日',
+      holidayAuto: '动态识别：已同步（{time}），失败时回退内置 2026 列表。',
+      holidayNeverSynced: '尚未同步',
+      holidayBuiltin: '使用内置节假日（可在配置 holidays 追加）。',
+      statusPending: '状态文件尚未生成',
+      statusReadFailed: '状态读取失败',
+      statusFileEmpty: '状态文件为空',
+      durUnderMinute: '不到1分',
+      durDaysHours: '{days}天{hours}小时',
+      durDays: '{days}天',
+      durHoursMinutes: '{hours}小时{minutes}分',
+      durHours: '{hours}小时',
+      durMinutes: '{minutes}分',
+      clockDays: '{days}天{hours}时',
     };
 
     const en = {
@@ -44,7 +90,7 @@ window.__ModuleLoader__.load({
       plans: 'planned',
       title: 'DeepSeek peak/off-peak pricing',
       windows: 'Peak: weekdays 09:00–12:00 and 14:00–18:00',
-      offpeakNote: 'Off-peak: all other hours (including weekends and lunch), billed at 50%',
+      offpeakNote: 'Off-peak: all other hours (including weekends and lunch), billed at 50% of peak',
       model: 'Model',
       guard: 'Guard',
       on: 'on',
@@ -53,23 +99,73 @@ window.__ModuleLoader__.load({
       plansNote: 'Planned tasks run automatically during off-peak',
       unavailable: 'Off-peak status unavailable',
       peakShort: 'Peak',
-      valleyShort: 'Valley',
+      valleyShort: 'Off-peak',
       toPeakShort: 'to peak',
       toOffpeakShort: 'to off-peak',
-      clockHint: 'Blink near the switch: red = peak starts soon, green = off-peak starts soon',
+      clockHint: 'Blinks near the switch: red = peak starts soon, green = off-peak starts soon',
       clockTitle: 'Peak/off-peak timer',
       nextSwitch: 'next switch',
+      held: 'held',
+      heldTip: 'Peak-time messages held: {count} — sent automatically when off-peak starts',
+      heldShort: 'held {count}',
+      heldQueueTitle: 'Peak holds · {count} queued · edit before off-peak sends them',
+      heldTag: 'Queued',
+      save: 'Save',
+      cancel: 'Cancel',
+      edit: 'Edit',
+      delete: 'Delete',
+      heldEditPlaceholder: 'Edit this message before it is sent off-peak…',
+      heldAttachmentsOnly: '(with attachments)',
+      exemptThis: 'Exempt this session',
+      unexemptThis: 'Remove exemption',
+      exemptTitle: 'Exempt this session from the peak/off-peak guard (no pause/resume)',
+      unexemptTitle: 'Remove this session’s peak/off-peak exemption',
+      exemptActive: 'Peak/off-peak exempt',
+      clickOpenSettings: 'Click to open settings',
+      settingsTitle: 'Peak/off-peak guard settings',
+      close: 'Close',
+      holidayToday: 'statutory holiday today (off-peak all day)',
+      holidayNormal: 'weekday peak schedule',
+      peakStrategy: 'Peak strategy',
+      pauseNow: 'Pause immediately',
+      finishTurn: 'Pause after the current turn',
+      subagentNote: 'If subagents are running, they finish first; the parent session is paused after the last child ends.',
+      holdMessagesLabel: 'Hold messages sent during peak and send them when off-peak starts',
+      modelsHeading: 'Models (exact provider/model)',
+      catalogUnavailable: 'Model catalog unavailable; you can still use modelPattern / exemptModels in config.',
+      sessionsHeading: 'Session exemptions (not paused/resumed)',
+      exemptNote: 'After a session is exempted, its held peak messages are sent immediately instead of waiting for off-peak.',
+      searchPlaceholder: 'Filter by title or session id…',
+      noSessions: 'No matching running root sessions.',
+      holidaysHeading: 'Holidays',
+      holidayAuto: 'Dynamic: synced ({time}); falls back to the built-in 2026 list on failure.',
+      holidayNeverSynced: 'not synced yet',
+      holidayBuiltin: 'Using built-in holidays (add dates with holidays in config).',
+      statusPending: 'Status file has not been generated yet',
+      statusReadFailed: 'status read failed',
+      statusFileEmpty: 'status file is empty',
+      durUnderMinute: '<1 min',
+      durDaysHours: '{days}d {hours}h',
+      durDays: '{days}d',
+      durHoursMinutes: '{hours}h {minutes}m',
+      durHours: '{hours}h',
+      durMinutes: '{minutes}m',
+      clockDays: '{days}d {hours}h',
     };
 
-    function fmtDuration(ms) {
+    function fmtDuration(ms, t) {
       const totalMinutes = Math.floor(Math.max(0, ms) / 60000);
-      if (totalMinutes < 1) return '不到1分';
+      if (totalMinutes < 1) return t('durUnderMinute');
       const days = Math.floor(totalMinutes / 1440);
       const hours = Math.floor((totalMinutes % 1440) / 60);
       const minutes = totalMinutes % 60;
-      if (days > 0) return hours > 0 ? `${days}天${hours}小时` : `${days}天`;
-      if (hours > 0) return minutes > 0 ? `${hours}小时${minutes}分` : `${hours}小时`;
-      return `${minutes}分`;
+      if (days > 0) {
+        return hours > 0 ? t('durDaysHours', { days, hours }) : t('durDays', { days });
+      }
+      if (hours > 0) {
+        return minutes > 0 ? t('durHoursMinutes', { hours, minutes }) : t('durHours', { hours });
+      }
+      return t('durMinutes', { minutes });
     }
 
     function useLocale(ctx) {
@@ -90,11 +186,11 @@ window.__ModuleLoader__.load({
       return ctx.locale ? ctx.locale.bind(NS) : (key) => key;
     }
 
-    function snapshotTextOf(result) {
-      if (result?.ok === false) throw new Error(result?.error?.message ?? 'status read failed');
+    function snapshotTextOf(result, t) {
+      if (result?.ok === false) throw new Error(result?.error?.message ?? t('statusReadFailed'));
       const page = result?.value ?? result;
       const text = typeof page === 'string' ? page : page?.text;
-      if (typeof text !== 'string' || text.length === 0) throw new Error('status file is empty');
+      if (typeof text !== 'string' || text.length === 0) throw new Error(t('statusFileEmpty'));
       return text;
     }
 
@@ -124,6 +220,7 @@ window.__ModuleLoader__.load({
     async function readSharedStatus(ctx) {
       const remote = ctx.remote;
       if (!remote || typeof remote.session?.list !== 'function' || typeof remote.workspaceFiles?.read !== 'function') return null;
+      const t = ctx.locale ? ctx.locale.bind(NS) : (key) => key;
       const listed = await remote.session.list({});
       const items = listed?.value?.items ?? listed?.items ?? [];
       if (!Array.isArray(items) || items.length === 0) return null;
@@ -140,7 +237,7 @@ window.__ModuleLoader__.load({
       for (const sessionId of candidates) {
         try {
           const result = await remote.workspaceFiles.read(sessionId, `${home}/.dsh/offpeak-guard/status.json`, {});
-          const parsed = JSON.parse(snapshotTextOf(result));
+          const parsed = JSON.parse(snapshotTextOf(result, t));
           if (parsed !== null && typeof parsed === 'object') return parsed;
         } catch {
           /* 换下一个最近会话再试 */
@@ -169,7 +266,7 @@ window.__ModuleLoader__.load({
           sharedStatus.loadedAt = Date.now();
           notifySharedStatus();
         } else if (sharedStatus.snapshot === null) {
-          sharedStatus.error = '状态文件尚未生成';
+          sharedStatus.error = ctx.locale ? ctx.locale.bind(NS)('statusPending') : 'Status file has not been generated yet';
           notifySharedStatus();
         }
       } catch (caught) {
@@ -276,7 +373,7 @@ window.__ModuleLoader__.load({
         `${t('model')}: ${modelId || '—'}${activeModel.peakPriced ? ` (${phase === 'peak' ? t('peak') : t('offpeak')})` : ''}`,
         `${t('guard')}: ${guardOn ? t('on') : t('off')}`,
         paused > 0 ? `${t('paused')}: ${paused} — ${t('pausedNote')}` : '',
-        held > 0 ? `峰时挂起消息: ${held} — 谷价开始后自动发送` : '',
+        held > 0 ? t('heldTip', { count: held }) : '',
         plans > 0 ? `${t('plans')}: ${plans} — ${t('plansNote')}` : '',
       ]
         .filter(Boolean)
@@ -295,11 +392,11 @@ window.__ModuleLoader__.load({
           },
         }),
         h('span', { key: 'phase', className: 'opg-strip-phase', style: { fontWeight: 600 } }, t(phase)),
-        h('span', { key: 'next', className: 'opg-strip-next' }, `${nextLabel} ${fmtDuration(remaining)}`),
+        h('span', { key: 'next', className: 'opg-strip-next' }, `${nextLabel} ${fmtDuration(remaining, t)}`),
       ];
       if (modelId !== '') children.push(h('span', { key: 'model', className: 'opg-strip-model', style: { opacity: 0.75 } }, `· ${modelId}`));
       if (paused > 0) children.push(h('span', { key: 'paused', style: { color: 'var(--opg-peak-text, #e0a33e)' } }, `· ${t('paused')} ${paused}`));
-      if (held > 0) children.push(h('span', { key: 'held', style: { color: 'var(--opg-held-text, #b26a00)' } }, `· 挂起 ${held}`));
+      if (held > 0) children.push(h('span', { key: 'held', style: { color: 'var(--opg-held-text, #b26a00)' } }, `· ${t('heldShort', { count: held })}`));
       if (plans > 0) children.push(h('span', { key: 'plans' }, `· ${t('plans')} ${plans}`));
       const currentSessionId = typeof props?.sessionId === 'string' ? props.sessionId : '';
       const heldItems =
@@ -354,7 +451,7 @@ window.__ModuleLoader__.load({
           : h(
               'div',
               { className: 'opg-held-queue', key: 'held-queue' },
-              h('div', { className: 'opg-held-title' }, `峰时挂起 · ${heldItems.length} 条 · 谷价自动发送前可修改`),
+              h('div', { className: 'opg-held-title' }, t('heldQueueTitle', { count: heldItems.length })),
               ...heldItems.map((item) =>
                 h(
                   'div',
@@ -362,7 +459,7 @@ window.__ModuleLoader__.load({
                   h(
                     'div',
                     { className: 'opg-held-head' },
-                    h('span', { className: 'opg-held-tag' }, '排队中'),
+                    h('span', { className: 'opg-held-tag' }, t('heldTag')),
                     h('span', { className: 'opg-held-time' }, heldTimeOf(item.at)),
                     item.model ? h('span', { className: 'opg-held-model' }, item.model) : null,
                     h(
@@ -378,7 +475,7 @@ window.__ModuleLoader__.load({
                                 disabled: busy,
                                 onClick: () => void saveHeld(item),
                               },
-                              '保存',
+                              t('save'),
                             ),
                             h(
                               'button',
@@ -390,7 +487,7 @@ window.__ModuleLoader__.load({
                                   setHeldDraft('');
                                 },
                               },
-                              '取消',
+                              t('cancel'),
                             ),
                           ]
                         : [
@@ -404,7 +501,7 @@ window.__ModuleLoader__.load({
                                   setHeldDraft(heldTextOf(item));
                                 },
                               },
-                              '编辑',
+                              t('edit'),
                             ),
                             h(
                               'button',
@@ -414,7 +511,7 @@ window.__ModuleLoader__.load({
                                 disabled: busy,
                                 onClick: () => void removeHeld(item),
                               },
-                              '删除',
+                              t('delete'),
                             ),
                           ],
                     ),
@@ -424,10 +521,10 @@ window.__ModuleLoader__.load({
                         className: 'opg-held-edit',
                         value: heldDraft,
                         rows: 3,
-                        placeholder: '谷价发送前可以修改这条消息…',
+                        placeholder: t('heldEditPlaceholder'),
                         onChange: (event) => setHeldDraft(event.target.value),
                       })
-                    : h('div', { className: 'opg-held-text' }, heldTextOf(item) || '（含附件）'),
+                    : h('div', { className: 'opg-held-text' }, heldTextOf(item) || t('heldAttachmentsOnly')),
                 ),
               ),
             );
@@ -444,7 +541,7 @@ window.__ModuleLoader__.load({
               className: 'opg-exempt',
               'data-exempt': currentExempt ? 'true' : undefined,
               disabled: busy,
-              title: currentExempt ? '取消本会话的峰谷豁免' : '让本会话豁免峰谷守卫（不暂停/不恢复）',
+              title: currentExempt ? t('unexemptTitle') : t('exemptTitle'),
               onClick: async (event) => {
                 event.stopPropagation();
                 setBusy(true);
@@ -457,7 +554,7 @@ window.__ModuleLoader__.load({
                 }
               },
             },
-            [h(ShieldIcon, { key: 'icon', active: currentExempt }), currentExempt ? '取消豁免' : '豁免本会话'],
+            [h(ShieldIcon, { key: 'icon', active: currentExempt }), currentExempt ? t('unexemptThis') : t('exemptThis')],
           ),
         );
       }
@@ -486,27 +583,27 @@ window.__ModuleLoader__.load({
     };
     }
 
-    function fmtClock(ms) {
+    function fmtClock(ms, t) {
       const total = Math.max(0, Math.floor(ms / 1000));
       const days = Math.floor(total / 86400);
       const hours = Math.floor((total % 86400) / 3600);
       const minutes = Math.floor((total % 3600) / 60);
       const seconds = total % 60;
       const pad = (value) => String(value).padStart(2, '0');
-      if (days > 0) return `${days}天${hours}时`;
+      if (days > 0) return t('clockDays', { days, hours });
       if (hours > 0) return `${hours}:${pad(minutes)}:${pad(seconds)}`;
       return `${minutes}:${pad(seconds)}`;
     }
 
     /** 平时只显示到分钟（紧凑，不挤占左栏其它按钮）；临近切换时显示秒。 */
-    function fmtClockCompact(ms, withSeconds) {
+    function fmtClockCompact(ms, withSeconds, t) {
       const total = Math.max(0, Math.floor(ms / 1000));
       const days = Math.floor(total / 86400);
       const hours = Math.floor((total % 86400) / 3600);
       const minutes = Math.floor((total % 3600) / 60);
       const seconds = total % 60;
       const pad = (value) => String(value).padStart(2, '0');
-      if (days > 0) return withSeconds ? `${days}天${hours}时` : `${days}天${hours}时`;
+      if (days > 0) return t('clockDays', { days, hours });
       if (hours > 0) return withSeconds ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${hours}:${pad(minutes)}`;
       return `${minutes}:${pad(seconds)}`;
     }
@@ -674,6 +771,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
     }
 
     function SettingsPanel({ ctx, snapshot, groups, onClose }) {
+      const t = useLocale(ctx);
       const [busy, setBusy] = React.useState('');
       const [error, setError] = React.useState('');
       const [query, setQuery] = React.useState('');
@@ -705,7 +803,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
       });
       return h('div', { className: 'opg-panel-shell' }, [
         h('div', { className: 'opg-panel-head', key: 'head' }, [
-          h('strong', { key: 'title' }, '峰谷守卫设置'),
+          h('strong', { key: 'title' }, t('settingsTitle')),
           h('button', {
             key: 'close',
             type: 'button',
@@ -720,16 +818,16 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
               event.stopPropagation();
               onClose();
             },
-          }, '关闭'),
+          }, t('close')),
         ]),
         h('div', { className: 'opg-panel-body', key: 'body' }, [
           h(
             'div',
             { className: 'opg-panel-meta', key: 'meta' },
-            `${snapshot.presetLabel ?? ''} · ${snapshot.phaseLabel ?? ''} · ${snapshot.holiday ? '今天法定节假日（全天谷价）' : '按工作日峰时'}`,
+            `${snapshot.presetLabel ?? ''} · ${snapshot.phaseLabel ?? ''} · ${snapshot.holiday ? t('holidayToday') : t('holidayNormal')}`,
           ),
           h('div', { className: 'opg-section', key: 'mode' }, [
-            h('h4', { key: 'h' }, '峰时策略'),
+            h('h4', { key: 'h' }, t('peakStrategy')),
             h('div', { className: 'opg-seg' }, [
               h(
                 'button',
@@ -739,7 +837,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
                   disabled: busy !== '',
                   onClick: () => post({ action: 'pauseMode', mode: 'pause-now' }),
                 },
-                '立即暂停',
+                t('pauseNow'),
               ),
               h(
                 'button',
@@ -749,10 +847,10 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
                   disabled: busy !== '',
                   onClick: () => post({ action: 'pauseMode', mode: 'finish-turn' }),
                 },
-                '完成当前轮后暂停',
+                t('finishTurn'),
               ),
             ]),
-            h('div', { className: 'opg-note', key: 'note' }, '有子代理在运行时，会先放行子代理；子代理结束后再暂停父会话。'),
+            h('div', { className: 'opg-note', key: 'note' }, t('subagentNote')),
             h('label', { className: 'opg-row', key: 'hold' }, [
               h('input', {
                 className: 'opg-check',
@@ -761,13 +859,13 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
                 disabled: busy !== '',
                 onChange: (event) => post({ action: 'holdMessages', enabled: event.target.checked }),
               }),
-              h('span', { className: 'opg-row-label' }, '峰时发送的消息先挂起，谷价开始后自动发送'),
+              h('span', { className: 'opg-row-label' }, t('holdMessagesLabel')),
             ]),
           ]),
           h('div', { className: 'opg-section', key: 'models' }, [
-            h('h4', { key: 'h' }, '模型管理（精确到 provider/model）'),
+            h('h4', { key: 'h' }, t('modelsHeading')),
             groups.length === 0
-              ? h('div', { className: 'opg-note', key: 'empty' }, '模型目录暂不可用；仍可在配置里用 modelPattern / exemptModels 管理。')
+              ? h('div', { className: 'opg-note', key: 'empty' }, t('catalogUnavailable'))
               : groups.map((group) =>
                   h('div', { key: `g:${group.id}` }, [
                     h('div', { className: 'opg-group-name', key: 'name' }, group.name ?? group.id),
@@ -796,18 +894,18 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
                 ),
           ]),
           h('div', { className: 'opg-section', key: 'sessions' }, [
-            h('h4', { key: 'h' }, '会话豁免（不参与暂停/恢复）'),
-            h('div', { className: 'opg-note', key: 'exempt-note' }, '勾选豁免后，该会话已挂起的峰时消息会立即发送，不用等谷价。'),
+            h('h4', { key: 'h' }, t('sessionsHeading')),
+            h('div', { className: 'opg-note', key: 'exempt-note' }, t('exemptNote')),
             h('input', {
               key: 'search',
               type: 'search',
               className: 'opg-search',
               value: query,
-              placeholder: '按标题或 session id 过滤…',
+              placeholder: t('searchPlaceholder'),
               onChange: (event) => setQuery(event.target.value),
             }),
             sessions.length === 0
-              ? h('div', { className: 'opg-note', key: 'empty' }, '没有匹配的运行中根会话。')
+              ? h('div', { className: 'opg-note', key: 'empty' }, t('noSessions'))
               : sessions.map((session) =>
                   h('label', { className: 'opg-row', key: `s:${session.id}` }, [
                     h('input', {
@@ -826,13 +924,17 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
                 ),
           ]),
           h('div', { className: 'opg-section', key: 'holidays' }, [
-            h('h4', { key: 'h' }, '节假日'),
+            h('h4', { key: 'h' }, t('holidaysHeading')),
             h(
               'div',
               { className: 'opg-note', key: 'note' },
               snapshot.holidaySource === 'auto'
-                ? `动态识别：已同步（${snapshot.holidaySyncedAt ? new Date(snapshot.holidaySyncedAt).toLocaleString() : '尚未同步'}），失败时回退内置 2026 列表。`
-                : '使用内置节假日（可在配置 holidays 追加）。',
+                ? t('holidayAuto', {
+                    time: snapshot.holidaySyncedAt
+                      ? new Date(snapshot.holidaySyncedAt).toLocaleString()
+                      : t('holidayNeverSynced'),
+                  })
+                : t('holidayBuiltin'),
             ),
           ]),
           error === '' ? null : h('div', { className: 'opg-error', key: 'error' }, error),
@@ -860,6 +962,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
 
     function makeRowAction(pluginCtx) {
       return function RowAction(props) {
+        const t = useLocale(pluginCtx);
         const snapshot = useSharedStatus(pluginCtx);
         const [busy, setBusy] = React.useState(false);
         const sessionId = typeof props?.sessionId === 'string' ? props.sessionId : '';
@@ -870,8 +973,8 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
           {
             type: 'button',
             className: 'opg-row-action',
-            title: exempt ? '取消峰谷豁免' : '本会话豁免峰谷守卫',
-            'aria-label': exempt ? '取消峰谷豁免' : '本会话豁免峰谷守卫',
+            title: exempt ? t('unexemptTitle') : t('exemptTitle'),
+            'aria-label': exempt ? t('unexemptTitle') : t('exemptTitle'),
             'aria-pressed': exempt,
             'data-exempt': exempt ? 'true' : undefined,
             disabled: busy,
@@ -894,12 +997,13 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
 
     function makeTrailing(pluginCtx) {
       return function Trailing(props) {
+        const t = useLocale(pluginCtx);
         const snapshot = useSharedStatus(pluginCtx);
         const sessionId = typeof props?.sessionId === 'string' ? props.sessionId : '';
         if (snapshot === null || sessionId === '') return null;
         const exempt = (snapshot.exemptSessions ?? []).some((item) => item.sessionId === sessionId);
         if (!exempt) return null;
-        return h('span', { className: 'opg-trail', title: '峰谷豁免中', 'aria-hidden': true }, h(ShieldIcon, { active: true }));
+        return h('span', { className: 'opg-trail', title: t('exemptActive'), 'aria-hidden': true }, h(ShieldIcon, { active: true }));
       };
     }
 
@@ -968,7 +1072,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
           t('offpeakNote'),
           `${t('model')}: ${modelId || '—'}`,
           t('clockHint'),
-          '点击打开设置 / Click to open settings',
+          t('clickOpenSettings'),
         ]
           .filter(Boolean)
           .join('\n');
@@ -977,7 +1081,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
           ? [
               h('span', { key: 'dot', className: 'opg-clock-dot' }),
               h('span', { key: 'state', className: 'opg-clock-state' }, stateText),
-              h('span', { key: 'time', className: 'opg-clock-time' }, fmtClockCompact(remaining, near)),
+              h('span', { key: 'time', className: 'opg-clock-time' }, fmtClockCompact(remaining, near, t)),
             ]
           : [ClockIcon()];
 
@@ -987,7 +1091,7 @@ html[data-industrial-acid] .opg-row-action[data-exempt="true"],html[data-industr
             className: 'opg-clock',
             role: 'status',
             title: tip,
-            'aria-label': `${stateText} ${dirText} ${fmtClock(remaining)}`,
+            'aria-label': `${stateText} ${dirText} ${fmtClock(remaining, t)}`,
             'data-tone': tone,
             'data-blink': blink ?? undefined,
             'data-compact': wide ? 'false' : 'true',
