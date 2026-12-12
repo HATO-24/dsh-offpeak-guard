@@ -23,6 +23,7 @@ Schedule work around **DeepSeek peak/off-peak pricing** inside DeepSeek Harness:
 - **Theme support**: adapted for `dsh-industrial-acid-skin` (v2.4.x). The clock, composer strip, and settings panel follow the skin's square hard-edge layout, monospace type, and palette; nothing changes when the skin is not installed.
 - **Mobile / narrow screens**: below 640px the strip wraps and left-aligns, hides the model name, and lets the exemption button take its own line; held-message cards and the editor adapt to narrow widths.
 - **TUI support**: in dsh-tui the footer shows `峰 · 距谷 …` / `谷 · 距峰 …` (hover for paused/held/planned counts) and refreshes every 15 seconds; `offpeak_guard` / `offpeak_status` / `offpeak_plan` tools work in the TUI as well. The footer field loads after restarting dsh-tui.
+- **Localization**: the client UI follows DSH's language setting; Chinese and English are complete (English contributed by @supersharp in PR #1).
 
 ![Status strip under the composer](docs/peak-strip.png)
 
