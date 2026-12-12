@@ -12,6 +12,7 @@
 import z from '@deepseek-ai/schemastery';
 import { createGuard } from './lib/guard.js';
 import { createOffpeakTools } from './lib/tools.js';
+import { installTuiStatus } from './lib/tui.js';
 
 export const name = 'offpeak-guard';
 export const inject = ['tools'];
@@ -315,4 +316,6 @@ export function apply(ctx, rawConfig = {}) {
       'offpeak-guard: settings route',
     );
   });
+
+  installTuiStatus(ctx, guard);
 }

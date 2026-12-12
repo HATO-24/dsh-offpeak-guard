@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-12
+
+- 新增 dsh-tui 适配：底栏右侧 `offpeak-guard` 字段显示 `峰 · 距谷 1时30分` / `谷 · 距峰 …`，tone 为峰时 warning、谷价 success；悬停详情显示暂停/挂起/规划计数，每 15 秒刷新。
+- 只通过 `ctx.inject(['tuiStatus'])` 在 TUI 宿主注册，Web 端行为不变；新增 `lib/tui.js` 与 `test/tui-status.test.mjs`。
+- TUI 中继续使用现有 `offpeak_guard` / `offpeak_status` / `offpeak_plan` 工具；重启 dsh-tui 后底栏字段加载。
+- 测试 64/64 通过。
+
 ## 0.6.2 — 2026-11-24
 
 - 适配手机/窄屏：状态条在 `max-width: 640px` 下自动换行、左对齐，隐藏模型名，豁免按钮可独立换行，不再被挤成逐字竖排；挂起队列卡片和编辑框宽度自适应。
